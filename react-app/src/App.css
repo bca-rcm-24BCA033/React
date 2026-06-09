@@ -1,0 +1,348 @@
+/* ==========================================
+   1. VARIABLES, FONTS & WALLPAPER
+   ========================================== */
+:root {
+  --primary-color: #3b82f6;    /* Vibrant Modern Blue */
+  --primary-hover: #2563eb;
+  --nav-bg: #779aeb;           /* Dark Slate for professional Nav Contrast */
+  --card-bg: rgba(255, 255, 255, 0.9); /* Translucent white for glassmorphism */
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border-color: rgba(226, 232, 240, 0.8);
+  --radius: 12px;
+  
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  color: var(--text-main);
+  min-height: 100vh;
+  line-height: 1.6;
+  overflow-x: hidden;
+  
+  /* Minimal & Professional Mesh Gradient Wallpaper */
+  background-color: #f8fafc;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(186, 230, 253, 0.3) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(221, 214, 254, 0.3) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(254, 215, 215, 0.2) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(204, 251, 241, 0.3) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Base Wrapper Container for Structure */
+section {
+  max-width: 1100px;
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+  /* Apply trigger for fade-in animation */
+  animation: fadeInUp 0.6s ease forwards;
+  opacity: 0;
+}
+
+/* Staggering the animations slightly so sections pop up one after another */
+.hero { animation-delay: 0.1s; }
+.cards { animation-delay: 0.2s; }
+.form-container { animation-delay: 0.3s; }
+.table-container { animation-delay: 0.4s; }
+.links { animation-delay: 0.5s; }
+
+/* ==========================================
+   2. REFINED ANIMATIONS
+   ========================================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes navSlideDown {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+/* ==========================================
+   3. TOP NAVIGATION BAR (Solid Background Color)
+   ========================================== */
+.header {
+  background-color: var(--nav-bg);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  padding: 1.2rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  animation: navSlideDown 0.5s ease forwards;
+}
+
+.header h1 {
+  font-size: 1.4rem;
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.header nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.header nav a {
+  color: #cbd5e1; /* Subtle silver gray */
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  transition: var(--transition);
+}
+
+.header nav a:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================
+   4. HERO SECTION
+   ========================================== */
+.hero {
+  text-align: center;
+  padding: 4rem 1.5rem 2rem 1.5rem;
+}
+
+.hero h2 {
+  font-size: 2.8rem;
+  margin-bottom: 0.75rem;
+  color: var(--nav-bg);
+  font-weight: 800;
+}
+
+.hero p {
+  color: var(--text-muted);
+  font-size: 1.15rem;
+}
+
+/* ==========================================
+   5. CARDS SECTION (Glassmorphic Elements)
+   ========================================== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  padding: 1.75rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 20px -3px rgba(0, 0, 0, 0.08);
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+.card h3 {
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ==========================================
+   6. FORM STYLING
+   ========================================== */
+.form-container {
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  padding: 2.5rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+  max-width: 550px;
+}
+
+.form-container h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: black;
+}
+
+.form-container input {
+  width: 100%;
+  padding: 0.85rem 1.2rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid rgba(203, 213, 225, 1);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  background-color: rgba(248, 250, 252, 0.8);
+  transition: var(--transition);
+}
+
+.form-container input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+.form-container button {
+  width: 100%;
+  padding: 0.85rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+.form-container button:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+}
+
+.form-container button:active {
+  transform: translateY(1px);
+}
+
+/* ==========================================
+   7. TABLE STYLING
+   ========================================== */
+.table-container {
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  padding: 2.5rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+  overflow-x: auto;
+}
+
+.table-container h2 {
+  color: black;
+  margin-bottom: 1.5rem;
+}
+
+.table-container p {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+th, td {
+  padding: 1.1rem 1.2rem;
+  border-bottom: 1px solid rgba(226, 232, 240, 1);
+}
+
+th {
+  background-color: #f1f5f9;
+  color: var(--nav-bg);
+  font-weight: 600;
+}
+
+/* Rounding corners of the table header */
+th:first-child { border-top-left-radius: 8px; }
+th:last-child { border-top-right-radius: 8px; }
+
+tr:last-child td { border-bottom: none; }
+
+tr { transition: background-color 0.2s ease; }
+tr:hover { background-color: rgba(241, 245, 249, 0.6); }
+
+/* ==========================================
+   8. LINKS & FOOTER
+   ========================================== */
+.links {
+  text-align: center;
+}
+
+.links h2 {
+  margin-bottom: 1.25rem;
+  color: black;
+}
+
+.links a {
+  display: inline-block;
+  margin: 0.5rem 0.75rem;
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid rgba(203, 213, 225, 1);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  transition: var(--transition);
+}
+
+.links a:hover {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+.footer {
+  text-align: center;
+  padding: 2.5rem;
+  margin-top: 6rem;
+  border-top: 1px solid var(--border-color);
+  color: #94a3b8;
+  font-size: 0.9rem;
+  background-color: var(--nav-bg);
+}
+
+/* ==========================================
+   9. RESPONSIVE DESIGN
+   ========================================== */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: 1.2rem;
+    padding: 1.5rem;
+  }
+  .header nav {
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .hero h2 {
+    font-size: 2.2rem;
+  }
+  section {
+    margin: 1.5rem auto;
+  }
+}
